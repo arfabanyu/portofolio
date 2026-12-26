@@ -1,0 +1,64 @@
+---
+import { Button } from '@/components/ui/button';
+import { socialMediaData } from '@/data/social-media';
+import { cn } from 'cn';
+import { ArrowUpRight } from 'lucide-react';
+---
+
+<layout>
+    <section
+      class='pb-7 bg-gradient-primary pt-24 md:pt-32 min-h-fit md:h-[calc(100vh-3.5rem)] '
+      id='hero'
+    >
+      <div class={cn('grid gap-2 md:gap-6 space-y-2', 'container')}>
+        <div class=''>
+          <p class='font-display text-2xl md:text-3xl'>
+            Hi, <br />I am Banyu
+          </p>
+        </div>
+        <div>
+          <h1 class='font-display text-[clamp(3.5rem,10vw,10rem)] leading-[clamp(3.5rem,10vw,8rem)] font-black text-nowrap'>
+            <span class='-ml-1 md:-ml-2'>Full-Stack</span>
+            <br />
+            Web <span class='md:hidden'>Dev</span>
+            <span class='hidden md:inline'>Developer</span>
+          </h1>
+        </div>
+        <div class='grid md:grid-cols-3 gap-y-4 md:gap-y-6 gap-x-16 font-body'>
+          <p>
+            Jakarta-based software developer who&apos;s been building Studemon,
+            a student platform used by 1,600+ students and 120+ teachers at my
+            school.
+          </p>
+          <div
+            class={cn(
+              'grid grid-cols-2 gap-x-4',
+              'max-w-7xl w-full md:w-fit h-fit',
+            )}
+          >
+            {socialMediaData.map((item, i) => {
+              return (
+                <a
+                  // key={'link-' + i}
+                  href={item.href}
+                  target='_blank'
+                  rel='noopener noreferrer'
+                  class=''
+                >
+                  <Button
+                    variant={'link'}
+                    className={'font-body px-0 h-fit text-sky-950 text-lg'}
+                  >
+                    {item.text} <ArrowUpRight />
+                  </Button>
+                </a>
+              );
+            })}
+          </div>
+          {/* <a href=''>
+            <Button size={'lg'} class={'bg-orange-500'}>Download CV</Button>{' '}
+          </a> */}
+        </div>
+      </div>
+    </section>
+</layout>
