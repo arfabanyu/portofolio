@@ -1,14 +1,17 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Hero from '../components/sections/hero.astro';
-import Navbar from '../components/sections/navbar';
-import Projects from '../components/sections/projects.astro';
-import AwardsSection from '../components/sections/awards.astro';
-import AboutSection from '../components/sections/about.astro';
-import Experience from '../components/sections/experience.tsx';
-import Footer from '../components/sections/footer.astro';
-import { getSelectedRepos } from '../lib/github';
-import type { Repo } from '../types/repo.types';
+import Layout from "../layouts/Layout.astro";
+import AsciiImage from "../components/ascii-image.astro";
+import Hero from "../components/sections/hero.astro";
+import Navbar from "../components/sections/navbar";
+import Projects from "../components/sections/projects.astro";
+import AwardsSection from "../components/sections/awards.astro";
+import AboutSection from "../components/sections/about.astro";
+import Experience from "../components/sections/experience.tsx";
+import Footer from "../components/sections/footer.astro";
+import { getSelectedRepos } from "../lib/github";
+import type { Repo } from "../types/repo.types";
+import { cn } from "cn";
+import { Button } from "@/components/ui/button";
 
 let repos: Repo[] = [];
 
@@ -23,13 +26,57 @@ try {
   title="Banyu — Software Developer"
   description="Portfolio of Banyu, a Jakarta-based full-stack software developer."
 >
-  <Navbar client:load />
-  <main>
+  <!-- <Navbar client:load /> -->
+  <section
+    class={cn(
+      "p-6 md:p-8 w-screen h-screen",
+      "grid grid-cols-2",
+      "bg-neutral-950 text-sky-50",
+      "font-body",
+      "relative overflow-hidden",
+    )}
+  >
+    <!-- <div class="text-neutral-900 absolute font-accent leading-66 text-[24rem] w-fit md:ml-8 *:text-center">
+      <p>N</p>
+      <p>Y</p>
+      <p>U</p>
+    </div> -->
+    <div class={cn("flex flex-col justify-between")}>
+      <div class="">
+        <a
+          href="/about"
+          class={cn("text-4xl bg-transparent flex items-center gap-2")}
+        >
+          <span class="text-2xl">[01]</span> About Me
+        </a>
+        <a
+          href="/projects"
+          class={cn("text-4xl bg-transparent flex items-center gap-2")}
+        >
+          <span class="text-2xl">[02]</span> All Projects
+        </a>
+      </div>
+      <div class="space-y-4">
+        <p class="max-w-100">
+          Just someone in Jakarta building for the web and working toward
+          full-stack. Most days I'm fixing bugs or maintaining Studemon for
+          1,600+ students and 120+ teachers at my school.
+        </p>
+        <h1 class="font-display text-[10rem] -mx-2.5 leading-31 w-fit *:text-center">
+          BANYU
+        </h1>
+      </div>
+    </div>
+    <div class={cn("grid place-content-center gap-4")}>
+      <AsciiImage src="/about/banyu-1.jpeg" width={65} />
+    </div>
+    <!-- <main>
     <Hero />
     <Projects repos={repos}/>
     <AwardsSection />
     <AboutSection />
     <Experience />
   </main>
-  <Footer />
+  <Footer /> -->
+  </section>
 </Layout>
