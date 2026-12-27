@@ -1,26 +1,11 @@
-import { cn } from "cn";
+export { cn } from 'cn';
 
 export function displayText() {
-  return cn('text-primary font-display');
+  return 'text-primary font-display';
 }
 
 export function accentText() {
-  return cn('text-primary font-accent');
-}
-
-export function getRepos() {
-  return new Promise(async (resolve) => {
-    const res = await fetch(
-      'https://api.github.com/users/arfabanyu/repos?per_page=100&sort=pushed&visibility=public',
-      {
-        headers: {
-          Authorization: `Bearer ${process.env.GITHUB_PERSONAL_ACCESS_TOKEN}`,
-          Accept: 'application/vnd.github+json',
-        },
-      },
-    );
-    resolve(await res.json());
-  });
+  return 'text-primary font-accent';
 }
 
 export const formatDate = (date: Date) =>
@@ -41,9 +26,10 @@ export const formatDateRange = (
   const monthFormatter = new Intl.DateTimeFormat('en-US', {
     timeZone: 'Asia/Jakarta',
     month: 'short',
+    year: 'numeric',
   });
 
-  const startMonth = monthFormatter.format(startDate);
+  const startMonth = monthFormatter.format(startDate).replace(/\s+\d{4}$/, '');
   const startYear = startDate.getFullYear();
 
   if (isOnGoing) {
@@ -54,12 +40,8 @@ export const formatDateRange = (
     return formatDate(startDate);
   }
 
-  const endMonth = monthFormatter.format(endDate);
+  const endMonth = monthFormatter.format(endDate).replace(/\s+\d{4}$/, '');
   const endYear = endDate.getFullYear();
-
-  if (startYear === endYear && startDate.getMonth() === endDate.getMonth()) {
-    return `${startMonth} ${startYear}`;
-  }
 
   if (startYear === endYear) {
     return `${startMonth} - ${endMonth} ${endYear}`;

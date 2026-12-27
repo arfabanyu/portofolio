@@ -1,0 +1,63 @@
+---
+const photos = [
+  { src: '/about/banyu-2.jpeg', alt: 'Banyu-2' },
+  { src: '/about/banyu-1.jpeg', alt: 'Banyu-1' },
+  { src: '/about/banyu-3.jpeg', alt: 'Banyu-3' },
+  { src: '/about/banyu-4.jpeg', alt: 'Banyu-4' },
+  { src: '/about/banyu-5.jpeg', alt: 'Banyu-5' },
+];
+---
+
+<div class="bg-slate-950 text-sky-100 py-24" id="about">
+  <div class="container">
+    <h2 class="text-[clamp(3.5rem,10vw,10rem)] leading-[clamp(3.5rem,10vw,8rem)] mb-6 md:mb-10 font-display my-auto">
+      <span>a</span><span>b</span><span>o</span><span>u</span><span>t</span><span> </span><span>m</span><span>e</span>
+    </h2>
+
+    <div class="flex flex-col md:flex-row gap-6 md:gap-8">
+      <div class="grid grid-cols-2 gap-3 overflow-hidden md:h-120 aspect-square w-full">
+        <div class="relative">
+          <img src={photos[0].src} alt={photos[0].alt} loading="lazy" class="h-full w-full object-cover md:grayscale rounded-lg hover:grayscale-0 transition-all" />
+        </div>
+        <div class="grid grid-rows-2 gap-3">
+          <div class="relative">
+            <img src={photos[1].src} alt={photos[1].alt} loading="lazy" class="h-full w-full object-cover md:grayscale rounded-lg hover:grayscale-0 transition-all" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="relative">
+              <img src={photos[2].src} alt={photos[2].alt} loading="lazy" class="h-full w-full object-cover md:grayscale rounded-lg hover:grayscale-0 transition-all" />
+            </div>
+            <div class="grid grid-rows-2 gap-3">
+              <div class="relative">
+                <img src={photos[3].src} alt={photos[3].alt} loading="lazy" class="h-full w-full object-cover md:grayscale rounded-lg hover:grayscale-0 transition-all object-top" />
+              </div>
+              <div class="relative">
+                <img src={photos[4].src} alt={photos[4].alt} loading="lazy" class="h-full w-full object-cover md:grayscale rounded-lg hover:grayscale-0 transition-all" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="w-full h-fit">
+        <div class="space-y-6 md:space-y-8 gap-6 md:gap-8 tracking-wide text-justify leading-relaxed">
+          <p>
+            I'm a Software Engineering student at SMK Negeri 1 Jakarta, based in Jakarta, Indonesia.
+            I enjoy building software, exploring how systems work, and turning ideas into practical solutions.
+            My interests span <strong>software engineering, system design, algorithms, and game development</strong>.
+          </p>
+          <p>
+            I've been building <strong>Studemon</strong>, a student development platform now used by 1,600+ students
+            and 120+ teachers at my school, which was recognized among the <strong>Top 3 projects at the Jakarta Innovation Awards 2026</strong>.
+            I've also explored game development through a Godot project at Haven Club Game Jam Jakarta, where my team secured <strong>3rd place</strong>.
+            Currently, <strong>I'm a Full-Stack Web Developer Intern at Morfotech</strong>, working on real-world software projects.
+          </p>
+          <p>
+            Beyond programming, I enjoy drawing, playing games, watching anime, and exploring topics like psychology,
+            human behavior, and philosophy. I'm particularly interested in understanding how things work and connecting ideas across fields.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

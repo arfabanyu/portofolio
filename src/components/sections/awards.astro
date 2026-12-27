@@ -1,0 +1,33 @@
+---
+import { Separator } from '@/components/ui/separator';
+import { awards } from '@/data/awards';
+import { formatDate } from '@/lib/utils';
+---
+
+<section class="bg-slate-950 text-sky-100 py-24" id="awards">
+  <div class="container">
+    <h2 class="font-bold font-display text-[clamp(3.5rem,10vw,10rem)] leading-[clamp(3.5rem,10vw,8rem)] mb-6 md:mb-10">
+      <span class="md:hidden">awards</span>
+      <span class="hidden md:block">achievements</span>
+    </h2>
+
+    <div class="grid md:grid-cols-2">
+      <ul class="md:col-start-2 grid relative w-full">
+        {awards.map((achievement) => (
+          <li class="flex p-6 md:p-8 gap-6 md:gap-8 border-b-[0.5px]">
+            <p class="text-sm text-muted-foreground">
+              {formatDate(new Date(achievement.date)).split(' ').map((word) => (
+                <span class="block">{word}</span>
+              ))}
+            </p>
+            <Separator orientation="vertical" />
+            <div>
+              <p class="text-sky-500">{achievement.title}</p>
+              <p class="md:text-2xl">{achievement.event}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

@@ -1,4 +1,3 @@
-'use client';
 import Timeline from '@mui/lab/Timeline';
 import TimelineItem from '@mui/lab/TimelineItem';
 import TimelineSeparator from '@mui/lab/TimelineSeparator';
@@ -74,7 +73,10 @@ const Experience = () => {
                       )}
                     </p>
                     <p className='md:text-2xl font-norma'>{exp.role}</p>
-                    <a href={exp.organizationUrl} className='text-xs md:text-base text-sky-500 block'>
+                    <a
+                      href={exp.organizationUrl}
+                      className='text-xs md:text-base text-sky-500 block'
+                    >
                       {exp.organization}
                     </a>
                   </div>
@@ -104,7 +106,11 @@ const Experience = () => {
                 pr: '0',
                 m: 'auto 0',
               }}
-            ><p className='text-sm text-muted-foreground md:hidden ml-6'>coming soon</p></TimelineContent>
+            >
+              <p className='text-sm text-muted-foreground md:hidden ml-6'>
+                coming soon
+              </p>
+            </TimelineContent>
           </TimelineItem>
         </Timeline>
       </div>

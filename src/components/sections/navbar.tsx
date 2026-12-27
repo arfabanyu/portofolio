@@ -1,37 +1,34 @@
-'use client';
-
 import { Button } from '@/components/ui/button';
 import { navbarLinks } from '@/data/navbar';
 import { cn } from '@/lib/utils';
-import { useLenis } from 'lenis/react';
-import Link from 'next/link';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 
 const Navbar = () => {
   const [scrollY, setScrollY] = useState(0);
-  const lenis = useLenis();
 
-  useLenis((instance) => {
-    setScrollY(instance.scroll);
-  });
+  useEffect(() => {
+    const updateScroll = () => setScrollY(window.scrollY);
+    updateScroll();
+    window.addEventListener('scroll', updateScroll, { passive: true });
+
+    return () => window.removeEventListener('scroll', updateScroll);
+  }, []);
 
   const scrollToSection = (
     event: React.MouseEvent<HTMLAnchorElement>,
     href: string,
   ) => {
     event.preventDefault();
-
     const hash = href.substring(href.indexOf('#'));
+    const target = document.querySelector(hash);
 
-    lenis?.scrollTo(hash, {
-      duration: 1.2,
-    });
-
+    target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     window.history.pushState(null, '', href);
   };
 
   return (
-    <div
+    <nav
+      aria-label='Main navigation'
       className={cn(
         'w-fit rounded-xl fixed top-0 left-1/2 -translate-x-1/2 z-50 text-sky-950',
         'transition-all md:duration-500 mx-auto p-2 md:p-4 mt-4',
@@ -41,7 +38,7 @@ const Navbar = () => {
     >
       <div className='flex gap-1 md:gap-3 max-w-7xl w-fit mx-auto'>
         {navbarLinks.map((link) => (
-          <Link
+          <a
             key={link.href}
             href={link.href}
             onClick={(event) => scrollToSection(event, link.href)}
@@ -50,10 +47,10 @@ const Navbar = () => {
               <span className='hidden md:inline'>{link.text}</span>
               <link.icon className='md:hidden' />
             </Button>
-          </Link>
+          </a>
         ))}
       </div>
-    </div>
+    </nav>
   );
 };
 
