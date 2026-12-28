@@ -1,34 +1,10 @@
-import { Astroid, Award, BriefcaseBusiness, House, PhoneCall, Trophy, UserRound } from "lucide-react";
-
 export const navbarLinks = [
   {
-    href: '/#hero',
-    text: 'Home',
-    icon: House
+    href: "/#about",
+    text: "About",
   },
   {
-    href: '/#projects',
-    text: 'Projects',
-    icon: BriefcaseBusiness
-  },
-  {
-    href: '/#awards',
-    text: 'Awards',
-    icon: Trophy
-  },
-  {
-    href: '/#about',
-    text: 'About',
-    icon: UserRound
-  },
-  {
-    href: '/#experience',
-    text: 'Experience',
-    icon: Astroid
-  },
-  {
-    href: '/#footer',
-    text: 'Contact',
-    icon: PhoneCall
+    href: "/#projects",
+    text: "All Projects",
   },
 ];

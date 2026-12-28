@@ -1,22 +1,20 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import AsciiImage from "../components/ascii-image.astro";
-import Hero from "../components/sections/hero.astro";
-import Navbar from "../components/sections/navbar";
-import Projects from "../components/sections/projects.astro";
-import AwardsSection from "../components/sections/awards.astro";
-import AboutSection from "../components/sections/about.astro";
-import Experience from "../components/sections/experience.tsx";
-import Footer from "../components/sections/footer.astro";
 import { getSelectedRepos } from "../lib/github";
 import type { Repo } from "../types/repo.types";
 import { cn } from "cn";
 import { Button } from "@/components/ui/button";
+import { ArrowUpRight } from "lucide-react";
+import { socialMediaData } from "@/data/social-media";
+import { formatDateRange } from "@/lib/utils";
+import { navbarLinks } from "@/data/navbar";
 
 let repos: Repo[] = [];
 
 try {
   repos = await getSelectedRepos();
+  repos = [repos[0], repos[1], repos[2], repos[3]];
 } catch (error) {
   console.error(error);
 }
@@ -31,44 +29,98 @@ try {
     class={cn(
       "p-6 md:p-8 w-screen h-screen",
       "grid grid-cols-2",
-      "bg-neutral-950 text-sky-50",
+      "bg-linear-to-br from-60% from-neutral-950 via-90% via-sky-500/50 to-sky-500 text-sky-50",
       "font-body",
       "relative overflow-hidden",
     )}
   >
-    <!-- <div class="text-neutral-900 absolute font-accent leading-66 text-[24rem] w-fit md:ml-8 *:text-center">
-      <p>N</p>
-      <p>Y</p>
-      <p>U</p>
-    </div> -->
     <div class={cn("flex flex-col justify-between")}>
-      <div class="">
-        <a
-          href="/about"
-          class={cn("text-4xl bg-transparent flex items-center gap-2")}
-        >
-          <span class="text-2xl">[01]</span> About Me
-        </a>
-        <a
-          href="/projects"
-          class={cn("text-4xl bg-transparent flex items-center gap-2")}
-        >
-          <span class="text-2xl">[02]</span> All Projects
-        </a>
+      <div class="w-fit">
+        {navbarLinks.map((link) => (
+          <a
+            href={link.href}
+            class={cn(
+              "border-t p-2 border-neutral-700 last:border-b uppercase bg-transparent flex items-center gap-2",
+            )}
+          >
+            {link.text}
+          </a>
+        ))}
       </div>
-      <div class="space-y-4">
-        <p class="max-w-100">
-          Just someone in Jakarta building for the web and working toward
-          full-stack. Most days I'm fixing bugs or maintaining Studemon for
-          1,600+ students and 120+ teachers at my school.
+      <div class="">
+        <div class="flex justify-between max-w-sm mb-4">
+          {socialMediaData.map((item, i) => {
+            return (
+              <a
+                // key={"link-" + i}
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class=""
+              >
+                <Button
+                  variant={"link"}
+                  className={"font-body px-0 h-fit text-sky-50"}
+                >
+                  <item.icon className="size-4" /> {item.text}
+                </Button>
+              </a>
+            );
+          })}
+        </div>
+        <p class="leading-relaxed max-w-lg mb-8">
+          Just someone in Jakarta building for the web and working toward{" "}
+          <span class="">Full-Stack Web Dev.</span> Most days I'm fixing bugs or
+          maintaining Studemon for 1,600+ students and 120+ teachers at my
+          school.
         </p>
         <h1 class="font-display text-[10rem] -mx-2.5 leading-31 w-fit *:text-center">
           BANYU
         </h1>
       </div>
     </div>
-    <div class={cn("grid place-content-center gap-4")}>
-      <AsciiImage src="/about/banyu-1.jpeg" width={65} />
+    <div class={cn("h-full grid")}>
+      <!-- <AsciiImage src="/about/banyu-1.jpeg" width={65} /> -->
+      <div>
+        <h2 class="font-display text-3xl mb-8 uppercase">Featured Projects</h2>
+        <div class="grid md:grid-cols-2 gap-6">
+          {repos.map((project) => {
+            const projectDateRange = formatDateRange(
+              project.date.started,
+              project.date.ended,
+              project.isOnGoing,
+            );
+
+            return (
+              <a href={"/projects/" + project.id} class="grid gap-4">
+                <div class="">
+                  <h3 class="text-lg">{project.displayName}</h3>
+                  <p class="text-gray-400">
+                    {project.category}, {projectDateRange}
+                  </p>
+                </div>
+
+                {project.videoSrc ? (
+                  <video
+                    src={project.videoSrc}
+                    autoplay
+                    muted
+                    playsinline
+                    loop
+                    poster={project.thumbnailSrc}
+                    preload="metadata"
+                    class="rounded"
+                  />
+                ) : (
+                  <p>Project preview</p>
+                )}
+              </a>
+            );
+          })}
+        </div>
+      </div>
+
+      <h3 class="text-lg font-display text-right mt-auto">&copy;2026</h3>
     </div>
     <!-- <main>
     <Hero />
