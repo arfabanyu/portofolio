@@ -9,6 +9,7 @@ import { ArrowUpRight } from "lucide-react";
 import { socialMediaData } from "@/data/social-media";
 import { formatDateRange } from "@/lib/utils";
 import { navbarLinks } from "@/data/navbar";
+import { Separator } from "@/components/ui/separator";
 
 let repos: Repo[] = [];
 
@@ -34,14 +35,19 @@ try {
       "relative overflow-hidden",
     )}
   >
-    <div class={cn("flex flex-col justify-between")}>
-      <div class="w-fit">
+    <div class={cn("relative flex flex-col justify-between isolate")}>
+      <!-- <AsciiImage src="/hero/banyu-hero.png" width={130} /> -->
+
+      <img
+        src="/hero/banyu-hero.png"
+        alt="Banyu"
+        class="absolute -z-10 grayscale-25 w-[95%] top-4 mask-b-from-20% mask-b-to-transparent"
+      />
+      <div class="w-fit flex gap-8">
         {navbarLinks.map((link) => (
           <a
             href={link.href}
-            class={cn(
-              "border-t p-2 border-neutral-700 last:border-b uppercase bg-transparent flex items-center gap-2",
-            )}
+            class={cn("uppercase bg-transparent flex items-center gap-2")}
           >
             {link.text}
           </a>

@@ -1,7 +1,7 @@
 export const navbarLinks = [
   {
     href: "/#about",
-    text: "About",
+    text: "About Me",
   },
   {
     href: "/#projects",
