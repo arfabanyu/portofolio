@@ -10,6 +10,7 @@ import { socialMediaData } from "@/data/social-media";
 import { formatDateRange } from "@/lib/utils";
 import { navbarLinks } from "@/data/navbar";
 import { Separator } from "@/components/ui/separator";
+import Navbar from "@/components/navbar.astro";
 
 let repos: Repo[] = [];
 
@@ -28,32 +29,27 @@ try {
   <!-- <Navbar client:load /> -->
   <section
     class={cn(
-      "p-6 md:p-8 w-screen h-screen",
+      "p-6 md:p-8 w-screen min-h-screen",
       "grid grid-cols-2",
       "bg-linear-to-br from-60% from-neutral-950 via-90% via-sky-500/50 to-sky-500 text-sky-50",
       "font-body",
-      "relative overflow-hidden",
+      "relative ",
     )}
   >
-    <div class={cn("relative flex flex-col justify-between isolate")}>
+    <div
+      class={cn(
+        "relative overflow-hidden flex flex-col justify-between isolate",
+      )}
+    >
       <!-- <AsciiImage src="/hero/banyu-hero.png" width={130} /> -->
 
       <img
         src="/hero/banyu-hero.png"
         alt="Banyu"
-        class="absolute -z-10 grayscale-25 w-[95%] top-4 mask-b-from-20% mask-b-to-transparent"
+        class="absolute -z-10 grayscale-25 w-[95%] top-8 mask-b-from-20% mask-b-to-transparent"
       />
-      <div class="w-fit flex gap-8">
-        {navbarLinks.map((link) => (
-          <a
-            href={link.href}
-            class={cn("uppercase bg-transparent flex items-center gap-2")}
-          >
-            {link.text}
-          </a>
-        ))}
-      </div>
-      <div class="">
+      <Navbar />
+      <div>
         <div class="flex justify-between max-w-sm mb-4">
           {socialMediaData.map((item, i) => {
             return (

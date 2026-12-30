@@ -1,0 +1,153 @@
+---
+import Layout from "../layouts/Layout.astro";
+import AsciiImage from "../components/ascii-image.astro";
+import { getSelectedRepos } from "../lib/github";
+import type { Repo } from "../types/repo.types";
+import { cn } from "cn";
+import { Button } from "@/components/ui/button";
+import { ArrowUpRight } from "lucide-react";
+import { socialMediaData } from "@/data/social-media";
+import { formatDateRange } from "@/lib/utils";
+import { navbarLinks } from "@/data/navbar";
+import { Separator } from "@/components/ui/separator";
+import Navbar from "@/components/navbar.astro";
+
+let repos: Repo[] = [];
+
+try {
+  repos = await getSelectedRepos();
+} catch (error) {
+  console.error(error);
+}
+---
+
+<Layout
+  title="Banyu — Software Developer"
+  description="Portfolio of Banyu, a Jakarta-based full-stack software developer."
+>
+  <!-- <Navbar client:load /> -->
+  <section
+    class={cn(
+      "p-6 md:p-8 w-full min-h-screen",
+      "bg-linear-to-br from-60% from-neutral-950 via-90% via-sky-500/50 to-sky-500 text-sky-50",
+      "font-body",
+      "relative",
+    )}
+  >
+    <Navbar />
+    <h2
+      id="projects-title"
+      class="font-display text-center text-5xl my-8 uppercase"
+    >
+      All Projects
+    </h2>
+
+    <div class="flex justify-center gap-4 *:uppercase text-sm mb-8">
+      <button
+        type="button"
+        data-show="all"
+        data-title="All Projects"
+        aria-pressed="true"
+      >
+        All
+      </button>
+      <button
+        type="button"
+        data-show="code"
+        data-title="Code Projects"
+        aria-pressed="false"
+      >
+        Code
+      </button>
+      <button
+        type="button"
+        data-show="design"
+        data-title="Design Projects"
+        aria-pressed="false"
+      >
+        Design
+      </button>
+    </div>
+    <div data-panel="code" class="grid gap-6">
+      {repos.map((project) => {
+        const projectDateRange = formatDateRange(
+          project.date.started,
+          project.date.ended,
+          project.isOnGoing,
+        );
+
+        return (
+          <a
+            href={"/projects/" + project.id}
+            class="grid md:grid-cols-[0.7fr_1.3fr_1fr] gap-4 md:gap-8"
+          >
+            <div class="md:text-right">
+              <h3 class="text-lg font-semibold">{project.displayName}</h3>
+              <p class="text-gray-400">
+                {project.category}, {projectDateRange}
+              </p>
+            </div>
+
+            {project.videoSrc ? (
+              <video
+                src={project.videoSrc}
+                autoplay
+                muted
+                playsinline
+                loop
+                poster={project.thumbnailSrc}
+                preload="metadata"
+                class="block h-auto w-full max-w-full rounded object-cover"
+              />
+            ) : (
+              <p>Project preview</p>
+            )}
+
+            <p>{project.description}</p>
+          </a>
+        );
+      })}
+    </div>
+    <div data-panel="design" class="min-w-full grid">
+      <p class="text-2xl font-display text-center my-auto mt-8">Coming Soon</p>
+    </div>
+
+    <h3 class="text-lg font-display text-right mt-auto">&copy;2026</h3>
+
+    <!-- <main>
+    <Hero />
+    <Projects repos={repos}/>
+    <AwardsSection />
+    <AboutSection />
+    <Experience />
+  </main>
+  <Footer /> -->
+  </section>
+</Layout>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>("[data-show]");
+  const panels = document.querySelectorAll<HTMLElement>("[data-panel]");
+  const heading = document.querySelector<HTMLElement>("#projects-title");
+
+  buttons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const selected = button.dataset.show;
+
+      panels.forEach((panel) => {
+        const showPanel =
+          selected === "all" || panel.dataset.panel === selected;
+
+        panel.classList.toggle("hidden", !showPanel);
+      });
+
+      buttons.forEach((item) => {
+        item.setAttribute("aria-pressed", String(item === button));
+      });
+
+      if (heading && button.dataset.title) {
+        heading.textContent = button.dataset.title;
+      }
+    });
+  });
+</script>

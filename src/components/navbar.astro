@@ -1,0 +1,15 @@
+---
+import { navbarLinks } from "@/data/navbar";
+import { cn } from "cn";
+---
+
+<div class="flex gap-8">
+  {navbarLinks.map((link) => (
+    <a
+      href={link.href}
+      class={cn("uppercase bg-transparent flex items-center gap-2")}
+    >
+      {link.text}
+    </a>
+  ))}
+</div>

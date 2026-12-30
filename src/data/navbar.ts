@@ -1,10 +1,14 @@
 export const navbarLinks = [
   {
-    href: "/#about",
+    href: "/",
+    text: "Home",
+  },
+  {
+    href: "/about",
     text: "About Me",
   },
   {
-    href: "/#projects",
+    href: "/projects",
     text: "All Projects",
   },
 ];
