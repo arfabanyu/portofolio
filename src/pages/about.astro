@@ -1,0 +1,267 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { getSelectedRepos } from "../lib/github";
+import type { Repo } from "../types/repo.types";
+import { cn } from "cn";
+import { Button } from "@/components/ui/button";
+import { ArrowUpRight } from "lucide-react";
+import { socialMediaData } from "@/data/social-media";
+import { formatDate, formatDateRange } from "@/lib/utils";
+import { navbarLinks } from "@/data/navbar";
+import { Separator } from "@/components/ui/separator";
+import Navbar from "@/components/navbar.astro";
+import { awards } from "@/data/awards";
+import Timeline from "@mui/lab/Timeline";
+import { experiences } from "@/data/experiences";
+import TimelineItem from "@mui/lab/TimelineItem";
+import TimelineOppositeContent, {
+  timelineOppositeContentClasses,
+} from "@mui/lab/TimelineOppositeContent";
+import TimelineSeparator from "@mui/lab/TimelineSeparator";
+import TimelineDot from "@mui/lab/TimelineDot";
+import TimelineConnector from "@mui/lab/TimelineConnector";
+import TimelineContent from "@mui/lab/TimelineContent";
+
+const photos = [
+  { src: "/about/banyu-2.jpeg", alt: "Banyu-2" },
+  { src: "/about/banyu-1.jpeg", alt: "Banyu-1" },
+  { src: "/about/banyu-3.jpeg", alt: "Banyu-3" },
+  { src: "/about/banyu-4.jpeg", alt: "Banyu-4" },
+  { src: "/about/banyu-5.jpeg", alt: "Banyu-5" },
+];
+---
+
+<Layout
+  title="Banyu — Software Developer"
+  description="Portfolio of Banyu, a Jakarta-based full-stack software developer."
+>
+  <!-- <Navbar client:load /> -->
+  <section
+    class={cn(
+      "p-6 md:p-8 w-full min-h-screen",
+      "bg-linear-to-br from-60% from-neutral-950 via-90% via-sky-500/50 to-sky-500 text-sky-50",
+      "font-body",
+      "relative",
+    )}
+  >
+    <Navbar />
+    <h2
+      id="projects-title"
+      class="font-display text-center text-5xl my-8 uppercase"
+    >
+      About Me
+    </h2>
+
+    <div class="flex flex-col md:flex-row gap-6 md:gap-8 h-full">
+      <div class="grid grid-cols-2 gap-3 md:min-h-full aspect-square w-full">
+        <div class="relative">
+          <img
+            src={photos[0].src}
+            alt={photos[0].alt}
+            loading="lazy"
+            sizes="(max-width: 768px) 100vw, 50vw"
+            class="w-full h-full object-cover md:grayscale rounded-lg hover:grayscale-0 transition-all"
+          />
+        </div>
+        <div class="grid grid-rows-2 gap-3">
+          {/* Foto kiri atas */}
+          <div class="relative">
+            <img
+              src={photos[1].src}
+              alt={photos[1].alt}
+              loading="lazy"
+              sizes="(max-width: 768px) 60vw, 35vw"
+              class="h-full w-full object-cover md:grayscale rounded-lg hover:grayscale-0 transition-all"
+            />
+          </div>
+
+          {/* Dua foto kanan dan pembagian bawah */}
+          <div class="grid grid-cols-2 gap-3">
+            {/* Foto kanan atas */}
+            <div class="relative">
+              <img
+                src={photos[2].src}
+                alt={photos[2].alt}
+                loading="lazy"
+                sizes="(max-width: 768px) 38vw, 20vw"
+                class="w-full h-full object-cover md:grayscale rounded-lg hover:grayscale-0 transition-all"
+              />
+            </div>
+
+            {/* Dua foto kanan bawah */}
+            <div class="grid grid-rows-2 gap-3">
+              <div class="relative">
+                <img
+                  src={photos[3].src}
+                  alt={photos[3].alt}
+                  loading="lazy"
+                  sizes="(max-width: 768px) 19vw, 10vw"
+                  class="w-full h-full object-cover md:grayscale rounded-lg hover:grayscale-0 transition-allobject-top"
+                />
+              </div>
+
+              <div class="relative">
+                <img
+                  src={photos[4].src}
+                  alt={photos[4].alt}
+                  loading="lazy"
+                  sizes="(max-width: 768px) 19vw, 10vw"
+                  class="w-full h-full object-cover md:grayscale rounded-lg hover:grayscale-0 transition-all"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="w-full h-fit">
+        <div class="space-y-6 md:space-y-8 gap-6 md:gap-8 tracking-wide text-justify leading-relaxed">
+          <p>
+            I&apos;m a Software Engineering student at SMK Negeri 1 Jakarta,
+            based in Jakarta, Indonesia. I enjoy building software, exploring
+            how systems work, and turning ideas into practical solutions. My
+            interests span{" "}
+            <strong>
+              software engineering, system design, algorithms, and game
+              development
+            </strong>
+            .
+          </p>
+          <p>
+            I&apos;ve been building <strong>Studemon</strong>, a student
+            development platform now used by 1,600+ students and 120+ teachers
+            at my school, which was recognized among the{" "}
+            <strong>
+              Top 3 projects at the Jakarta Innovation Awards 2026
+            </strong>
+            . I&apos;ve also explored game development through a Godot project
+            at Haven Club Game Jam Jakarta, where my team secured{" "}
+            <strong>3rd place</strong>. Currently,{" "}
+            <strong>
+              I&apos;m a Full-Stack Web Developer Intern at Morfotech
+            </strong>
+            , working on real-world software projects and learning how
+            engineering works in a professional environment.
+          </p>
+          <p>
+            Beyond programming, I enjoy drawing, playing games, watching anime,
+            and exploring topics like psychology, human behavior, and
+            philosophy. I&apos;m particularly interested in understanding how
+            things work, questioning assumptions, and connecting ideas across
+            different fields.
+          </p>
+        </div>
+      </div>
+    </div>
+    <ul class={cn("md:col-start-2 grid relative w-full")}>
+      {awards.map((achievement) => {
+        return (
+          <li class="flex p-6 md:p-8 gap-6 md:gap-8 border-b-[0.5px]">
+            <p class="text-sm text-muted-foreground">
+              {formatDate(new Date(achievement.date))
+                .split(" ")
+                .map((word, i) => (
+                  <span class="block">{word}</span>
+                ))}
+            </p>
+            <Separator orientation="vertical" />
+            <div>
+              <p class="text-sky-500">{achievement.title}</p>
+              <p class="md:text-2xl">{achievement.event}</p>
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+    <Timeline
+      position="right"
+      sx={{
+        [`& .${timelineOppositeContentClasses.root}`]: {
+          flex: 0.2,
+        },
+        p: "0",
+      }}
+    >
+      {experiences.map((exp, i) => (
+        <TimelineItem key={exp.id} sx={{ pr: "0" }}>
+          <TimelineOppositeContent
+            sx={{
+              m: "auto 0",
+              pl: "0",
+            }}
+            className="hidden md:block"
+          >
+            <p class="text-sm text-muted-foreground">
+              {formatDateRange(exp.date.started, exp.date.ended, exp.isOnGoing)}
+            </p>
+          </TimelineOppositeContent>
+          <TimelineSeparator>
+            <TimelineConnector />
+            <TimelineDot color="primary" />
+            <TimelineConnector />
+          </TimelineSeparator>
+          <TimelineContent
+            sx={{
+              pr: "0",
+              pt: i === 0 ? "2rem" : "0",
+              pb: "0",
+              m: "auto 0",
+            }}
+          >
+            <div
+              class={cn(
+                "flex max-w-3xl p-6 md:p-8 gap-6 md:gap-8 border-b-[0.5px]",
+                i === 0 && "border-t",
+              )}
+            >
+              <div class="w-full">
+                <p class="text-xs text-nowrap text-muted-foreground md:hidden">
+                  {formatDateRange(
+                    exp.date.started,
+                    exp.date.ended,
+                    exp.isOnGoing,
+                  )}
+                </p>
+                <p class="md:text-2xl font-norma">{exp.role}</p>
+                <a
+                  href={exp.organizationUrl}
+                  class="text-xs md:text-base text-sky-500 block"
+                >
+                  {exp.organization}
+                </a>
+              </div>
+            </div>
+          </TimelineContent>
+        </TimelineItem>
+      ))}
+      <TimelineItem sx={{ pr: "0" }}>
+        <TimelineOppositeContent
+          sx={{
+            m: "auto 0",
+            pl: "0",
+          }}
+          className="hidden md:block"
+        >
+          <p class="text-sm text-muted-foreground">
+            <span class="hidden md:inline">coming</span> soon
+          </p>
+        </TimelineOppositeContent>
+        <TimelineSeparator>
+          <TimelineConnector />
+          <TimelineDot color="primary" />
+          <TimelineConnector />
+        </TimelineSeparator>
+        <TimelineContent
+          sx={{
+            pr: "0",
+            m: "auto 0",
+          }}
+        >
+          <p class="text-sm text-muted-foreground md:hidden ml-6">
+            coming soon
+          </p>
+        </TimelineContent>
+      </TimelineItem>
+    </Timeline>
+    <h3 class="text-lg font-display text-right mt-auto">&copy;2026</h3>
+  </section>
+</Layout>

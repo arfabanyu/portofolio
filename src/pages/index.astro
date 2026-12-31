@@ -33,20 +33,14 @@ try {
       "grid grid-cols-2",
       "bg-linear-to-br from-60% from-neutral-950 via-90% via-sky-500/50 to-sky-500 text-sky-50",
       "font-body",
-      "relative ",
+      "relative md:overflow-hidden",
     )}
   >
-    <div
-      class={cn(
-        "relative overflow-hidden flex flex-col justify-between isolate",
-      )}
-    >
-      <!-- <AsciiImage src="/hero/banyu-hero.png" width={130} /> -->
-
+    <div class={cn("relative flex flex-col justify-between isolate")}>
       <img
         src="/hero/banyu-hero.png"
         alt="Banyu"
-        class="absolute -z-10 grayscale-25 w-[95%] top-8 mask-b-from-20% mask-b-to-transparent"
+        class="absolute -z-10 grayscale-25 w-[95%] left-0 top-8 mask-b-from-20% mask-b-to-transparent"
       />
       <Navbar />
       <div>
