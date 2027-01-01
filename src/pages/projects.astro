@@ -35,63 +35,75 @@ try {
     )}
   >
     <Navbar />
-    <Separator className={"mt-8 bg-neutral-800"} />
-    <div class="md:flex items-end gap-6 mt-16 mb-10">
-      <h2 id="projects-title" class="font-display text-5xl uppercase">
-        All Projects
-      </h2>
 
-      <div class="flex gap-4 *:uppercase text-sm mb-1">
-        <button
-          type="button"
-          data-show="all"
-          data-title="All Projects"
-          aria-pressed="true"
-        >
-          All
-        </button>
-        <button
-          type="button"
-          data-show="code"
-          data-title="Code Projects"
-          aria-pressed="false"
-        >
-          Code
-        </button>
-        <button
-          type="button"
-          data-show="design"
-          data-title="Design Projects"
-          aria-pressed="false"
-        >
-          Design
-        </button>
-      </div>
-    </div>
+<div class="max-w-7xl mx-auto">
+  <h2
+    id="projects-title"
+    class="font-display text-center text-5xl mt-12 mb-6 uppercase"
+  >
+    All Projects
+  </h2>
 
-    <div
-      data-panel="code"
-      class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 max-w-7xl mx-auto"
+  <div class="flex justify-center gap-6 *:uppercase text-sm mb-14 tracking-wider">
+    <button
+      type="button"
+      data-show="all"
+      data-title="All Projects"
+      aria-pressed="true"
+      class="text-muted-foreground hover:text-sky-50 transition-colors aria-pressed:text-sky-400 aria-pressed:underline underline-offset-4"
     >
-      {repos.map((project) => {
-        const projectDateRange = formatDateRange(
-          project.date.started,
-          project.date.ended,
-          project.isOnGoing,
-        );
+      All
+    </button>
+    <button
+      type="button"
+      data-show="code"
+      data-title="Code Projects"
+      aria-pressed="false"
+      class="text-muted-foreground hover:text-sky-50 transition-colors aria-pressed:text-sky-400 aria-pressed:underline underline-offset-4"
+    >
+      Code
+    </button>
+    <button
+      type="button"
+      data-show="design"
+      data-title="Design Projects"
+      aria-pressed="false"
+      class="text-muted-foreground hover:text-sky-50 transition-colors aria-pressed:text-sky-400 aria-pressed:underline underline-offset-4"
+    >
+      Design
+    </button>
+  </div>
 
-        return (
-          <a
-            href={"/projects/" + project.id}
-            class="grid md:grid-cols-[0.7fr_1.3fr] gap-4 md:gap-6"
-          >
-            <div>
-              <h3 class="text-lg font-semibold">{project.displayName}</h3>
-              <p class="text-gray-400">
-                {project.category}, {projectDateRange}
-              </p>
+  <div
+    data-panel="code"
+    class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-14"
+  >
+    {repos.map((project, index) => {
+      const projectDateRange = formatDateRange(
+        project.date.started,
+        project.date.ended,
+        project.isOnGoing,
+      );
+
+      return (
+        <a
+          href={"/projects/" + project.id}
+          class="group flex flex-col gap-4 border-t border-white/15 pt-5"
+        >
+          {/* Baris Meta: Nomor + Judul + Tanggal */}
+          <div class="flex items-baseline justify-between gap-4">
+            <div class="flex items-baseline gap-3">
+              <h3 class="text-xl font-medium group-hover:text-sky-400 transition-colors">
+                {project.displayName}
+              </h3>
             </div>
+            <p class="text-xs text-muted-foreground uppercase tracking-wider shrink-0">
+              {project.category} · {projectDateRange}
+            </p>
+          </div>
 
+          {/* Video Full Width + Hover Scale */}
+          <div class="overflow-hidden rounded-lg bg-neutral-900/50 aspect-video w-full">
             {project.videoSrc ? (
               <video
                 src={project.videoSrc}
@@ -100,22 +112,27 @@ try {
                 loop
                 poster={project.thumbnailSrc}
                 preload="none"
-                class="lazy-video block h-auto w-full max-w-full rounded object-cover"
+                class="lazy-video block h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
               />
             ) : (
-              <p>Project preview</p>
+              <div class="h-full w-full flex items-center justify-center text-muted-foreground text-sm">
+                Project preview
+              </div>
             )}
+          </div>
+        </a>
+      );
+    })}
+  </div>
 
-            {/* <p class="leading-relaxed text-sm">{project.description}</p> */}
-          </a>
-        );
-      })}
-    </div>
-    <div data-panel="design" class="min-w-full grid">
-      <p class="text-2xl font-display text-center my-auto mt-8">Coming Soon</p>
-    </div>
+  <div data-panel="design" class="min-w-full grid hidden">
+    <p class="text-2xl font-display text-center my-16 text-muted-foreground">
+      Coming Soon
+    </p>
+  </div>
+</div>
 
-    <h3 class="text-lg font-display text-right mt-auto">&copy;2026</h3>
+<h3 class="text-lg font-display text-right mt-16">&copy;2026</h3>
   </section>
 </Layout>
 
