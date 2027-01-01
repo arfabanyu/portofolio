@@ -183,116 +183,67 @@ const photos = [
         </div>
       </div>
     </div>
-    <ul class={cn("md:col-start-2 grid relative w-full")}>
-      {awards.map((achievement) => {
-        return (
-          <li class="flex p-6 md:p-8 gap-6 md:gap-8 border-b-[0.5px]">
-            <p class="text-sm text-muted-foreground">
-              {formatDate(new Date(achievement.date))
-                .split(" ")
-                .map((word, i) => (
-                  <span class="block">{word}</span>
-                ))}
-            </p>
-            <Separator orientation="vertical" />
-            <div>
-              <p class="text-sky-500">{achievement.title}</p>
-              <p class="md:text-2xl">{achievement.event}</p>
-            </div>
-          </li>
-        );
-      })}
-    </ul>
-    <Timeline
-      position="right"
-      sx={{
-        [`& .${timelineOppositeContentClasses.root}`]: {
-          flex: 0.2,
-        },
-        p: "0",
-      }}
-    >
-      {experiences.map((exp, i) => (
-        <TimelineItem key={exp.id} sx={{ pr: "0" }}>
-          <TimelineOppositeContent
-            sx={{
-              m: "auto 0",
-              pl: "0",
-            }}
-            className="hidden md:block"
-          >
-            <p class="text-sm text-muted-foreground">
-              {formatDateRange(exp.date.started, exp.date.ended, exp.isOnGoing)}
-            </p>
-          </TimelineOppositeContent>
-          <TimelineSeparator>
-            <TimelineConnector />
-            <TimelineDot color="primary" />
-            <TimelineConnector />
-          </TimelineSeparator>
-          <TimelineContent
-            sx={{
-              pr: "0",
-              pt: i === 0 ? "2rem" : "0",
-              pb: "0",
-              m: "auto 0",
-            }}
-          >
-            <div
-              class={cn(
-                "flex max-w-3xl p-6 md:p-8 gap-6 md:gap-8 border-b-[0.5px]",
-                i === 0 && "border-t",
-              )}
-            >
-              <div class="w-full">
-                <p class="text-xs text-nowrap text-muted-foreground md:hidden">
-                  {formatDateRange(
-                    exp.date.started,
-                    exp.date.ended,
-                    exp.isOnGoing,
-                  )}
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-16 max-w-7xl mx-auto mt-16 md:mt-24 pt-12 border-t border-white/15">
+      {/* Kiri: Awards */}
+      <div>
+        <h3 class="font-display text-2xl md:text-3xl uppercase mb-6 tracking-wide">
+          Awards
+        </h3>
+        <ul class="divide-y divide-white/15 border-t border-b border-white/15">
+          {awards.map((achievement) => (
+            <li class="flex py-6 gap-6 items-start">
+              <p class="text-xs text-muted-foreground w-20 shrink-0 uppercase tracking-wider pt-1">
+                {formatDate(new Date(achievement.date))
+                  .split(" ")
+                  .map((word) => (
+                    <span class="block">{word}</span>
+                  ))}
+              </p>
+              <div>
+                <p class="text-sky-400 text-sm font-medium">
+                  {achievement.title}
                 </p>
-                <p class="md:text-2xl font-norma">{exp.role}</p>
+                <p class="text-lg md:text-xl mt-1">{achievement.event}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {/* Kanan: Experience */}
+      <div>
+        <h3 class="font-display text-2xl md:text-3xl uppercase mb-6 tracking-wide">
+          Experience
+        </h3>
+        <ul class="divide-y divide-white/15 border-t border-b border-white/15">
+          {experiences.map((exp) => (
+            <li class="flex py-6 gap-6 items-start">
+              <p class="text-xs text-muted-foreground w-24 shrink-0 uppercase tracking-wider pt-1">
+                {formatDateRange(
+                  exp.date.started,
+                  exp.date.ended,
+                  exp.isOnGoing,
+                )}
+              </p>
+              <div>
+                <p class="text-lg md:text-xl">{exp.role}</p>
                 <a
                   href={exp.organizationUrl}
-                  class="text-xs md:text-base text-sky-500 block"
+                  class="text-sm text-sky-400 hover:underline mt-1 block"
                 >
                   {exp.organization}
                 </a>
               </div>
-            </div>
-          </TimelineContent>
-        </TimelineItem>
-      ))}
-      <TimelineItem sx={{ pr: "0" }}>
-        <TimelineOppositeContent
-          sx={{
-            m: "auto 0",
-            pl: "0",
-          }}
-          className="hidden md:block"
-        >
-          <p class="text-sm text-muted-foreground">
-            <span class="hidden md:inline">coming</span> soon
-          </p>
-        </TimelineOppositeContent>
-        <TimelineSeparator>
-          <TimelineConnector />
-          <TimelineDot color="primary" />
-          <TimelineConnector />
-        </TimelineSeparator>
-        <TimelineContent
-          sx={{
-            pr: "0",
-            m: "auto 0",
-          }}
-        >
-          <p class="text-sm text-muted-foreground md:hidden ml-6">
-            coming soon
-          </p>
-        </TimelineContent>
-      </TimelineItem>
-    </Timeline>
+            </li>
+          ))}
+          <li class="flex py-6 gap-6 items-center text-muted-foreground">
+            <p class="text-xs w-24 shrink-0 uppercase tracking-wider">Next</p>
+            <p class="text-sm italic">Coming soon...</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+
     <h3 class="text-lg font-display text-right mt-auto">&copy;2026</h3>
   </section>
 </Layout>
