@@ -52,103 +52,134 @@ const photos = [
       About Me
     </h2>
 
-    <div class="flex flex-col md:flex-row gap-6 md:gap-8 h-full">
-      <div class="grid grid-cols-2 gap-3 md:min-h-full aspect-square w-full">
+    <div class="relative w-full max-w-7xl mx-auto my-8 md:my-12">
+      {/* ================= MOBILE LAYOUT (Foto Bento di Atas) ================= */}
+      <div class="grid md:hidden grid-cols-2 gap-3 aspect-square w-full mb-8">
         <div class="relative">
           <img
             src={photos[0].src}
             alt={photos[0].alt}
             loading="lazy"
-            sizes="(max-width: 768px) 100vw, 50vw"
-            class="w-full h-full object-cover md:grayscale rounded-lg hover:grayscale-0 transition-all"
+            sizes="(max-width: 768px) 50vw"
+            class="w-full h-full object-cover rounded-lg"
           />
         </div>
         <div class="grid grid-rows-2 gap-3">
-          {/* Foto kiri atas */}
           <div class="relative">
             <img
               src={photos[1].src}
               alt={photos[1].alt}
               loading="lazy"
-              sizes="(max-width: 768px) 60vw, 35vw"
-              class="h-full w-full object-cover md:grayscale rounded-lg hover:grayscale-0 transition-all"
+              sizes="(max-width: 768px) 50vw"
+              class="h-full w-full object-cover rounded-lg"
             />
           </div>
-
-          {/* Dua foto kanan dan pembagian bawah */}
           <div class="grid grid-cols-2 gap-3">
-            {/* Foto kanan atas */}
             <div class="relative">
               <img
                 src={photos[2].src}
                 alt={photos[2].alt}
                 loading="lazy"
-                sizes="(max-width: 768px) 38vw, 20vw"
-                class="w-full h-full object-cover md:grayscale rounded-lg hover:grayscale-0 transition-all"
+                sizes="(max-width: 768px) 25vw"
+                class="w-full h-full object-cover rounded-lg"
               />
             </div>
-
-            {/* Dua foto kanan bawah */}
             <div class="grid grid-rows-2 gap-3">
               <div class="relative">
                 <img
                   src={photos[3].src}
                   alt={photos[3].alt}
                   loading="lazy"
-                  sizes="(max-width: 768px) 19vw, 10vw"
-                  class="w-full h-full object-cover md:grayscale rounded-lg hover:grayscale-0 transition-allobject-top"
+                  sizes="(max-width: 768px) 15vw"
+                  class="w-full h-full object-cover object-top rounded-lg"
                 />
               </div>
-
               <div class="relative">
                 <img
                   src={photos[4].src}
                   alt={photos[4].alt}
                   loading="lazy"
-                  sizes="(max-width: 768px) 19vw, 10vw"
-                  class="w-full h-full object-cover md:grayscale rounded-lg hover:grayscale-0 transition-all"
+                  sizes="(max-width: 768px) 15vw"
+                  class="w-full h-full object-cover rounded-lg"
                 />
               </div>
             </div>
           </div>
         </div>
       </div>
-      <div class="w-full h-fit">
-        <div class="space-y-6 md:space-y-8 gap-6 md:gap-8 tracking-wide text-justify leading-relaxed">
-          <p>
-            I&apos;m a Software Engineering student at SMK Negeri 1 Jakarta,
-            based in Jakarta, Indonesia. I enjoy building software, exploring
-            how systems work, and turning ideas into practical solutions. My
-            interests span{" "}
-            <strong>
-              software engineering, system design, algorithms, and game
-              development
-            </strong>
-            .
-          </p>
-          <p>
-            I&apos;ve been building <strong>Studemon</strong>, a student
-            development platform now used by 1,600+ students and 120+ teachers
-            at my school, which was recognized among the{" "}
-            <strong>
-              Top 3 projects at the Jakarta Innovation Awards 2026
-            </strong>
-            . I&apos;ve also explored game development through a Godot project
-            at Haven Club Game Jam Jakarta, where my team secured{" "}
-            <strong>3rd place</strong>. Currently,{" "}
-            <strong>
-              I&apos;m a Full-Stack Web Developer Intern at Morfotech
-            </strong>
-            , working on real-world software projects and learning how
-            engineering works in a professional environment.
-          </p>
-          <p>
-            Beyond programming, I enjoy drawing, playing games, watching anime,
-            and exploring topics like psychology, human behavior, and
-            philosophy. I&apos;m particularly interested in understanding how
-            things work, questioning assumptions, and connecting ideas across
-            different fields.
-          </p>
+
+      {/* ================= DESKTOP LAYOUT (Kiri - Teks - Kanan) ================= */}
+      <div class="grid grid-cols-1 md:grid-cols-[1fr_minmax(0,36rem)_1fr] items-center gap-8 lg:gap-12">
+        {/* Kiri: 2 Foto Skew ke Tengah */}
+        <div class="hidden md:flex flex-col gap-10 items-center justify-center perspective-distant">
+          <img
+            src={photos[0].src}
+            alt={photos[0].alt}
+            loading="lazy"
+            class="w-48 lg:w-60 aspect-4/5 object-cover rounded-lg shadow-xl grayscale hover:grayscale-0 transition-all duration-500 -rotate-3 skew-y-3 hover:rotate-0 hover:skew-y-0 hover:scale-105"
+          />
+          <img
+            src={photos[1].src}
+            alt={photos[1].alt}
+            loading="lazy"
+            class="w-44 lg:w-56 aspect-4/3 object-cover rounded-lg shadow-xl grayscale hover:grayscale-0 transition-all duration-500 rotate-2 -skew-y-2 hover:rotate-0 hover:skew-y-0 hover:scale-105 ml-6"
+          />
+        </div>
+
+        {/* Tengah: Teks About Me */}
+        <div class="max-w-xl mx-auto h-fit z-10">
+          <div class="space-y-6 md:space-y-8 tracking-wide text-justify leading-relaxed">
+            <p>
+              I&apos;m a Software Engineering student at SMK Negeri 1 Jakarta,
+              based in Jakarta, Indonesia. I enjoy building software, exploring
+              how systems work, and turning ideas into practical solutions. My
+              interests span{" "}
+              <strong>
+                software engineering, system design, algorithms, and game
+                development
+              </strong>
+              .
+            </p>
+            <p>
+              I&apos;ve been building <strong>Studemon</strong>, a student
+              development platform now used by 1,600+ students and 120+ teachers
+              at my school, which was recognized among the{" "}
+              <strong>
+                Top 3 projects at the Jakarta Innovation Awards 2026
+              </strong>
+              . I&apos;ve also explored game development through a Godot project
+              at Haven Club Game Jam Jakarta, where my team secured{" "}
+              <strong>3rd place</strong>. Currently,{" "}
+              <strong>
+                I&apos;m a Full-Stack Web Developer Intern at Morfotech
+              </strong>
+              , working on real-world software projects and learning how
+              engineering works in a professional environment.
+            </p>
+            <p>
+              Beyond programming, I enjoy drawing, playing games, watching
+              anime, and exploring topics like psychology, human behavior, and
+              philosophy. I&apos;m particularly interested in understanding how
+              things work, questioning assumptions, and connecting ideas across
+              different fields.
+            </p>
+          </div>
+        </div>
+
+        {/* Kanan: 2 Foto Skew ke Tengah (Mirror) */}
+        <div class="hidden md:flex flex-col gap-10 items-center justify-center perspective-distant">
+          <img
+            src={photos[2].src}
+            alt={photos[2].alt}
+            loading="lazy"
+            class="w-48 lg:w-60 aspect-4/5 object-cover rounded-lg shadow-xl grayscale hover:grayscale-0 transition-all duration-500 rotate-3 -skew-y-3 hover:rotate-0 hover:skew-y-0 hover:scale-105"
+          />
+          <img
+            src={photos[3].src}
+            alt={photos[3].alt}
+            loading="lazy"
+            class="w-44 lg:w-56 aspect-4/3 object-cover rounded-lg shadow-xl grayscale hover:grayscale-0 transition-all duration-500 -rotate-2 skew-y-2 hover:rotate-0 hover:skew-y-0 hover:scale-105 mr-6"
+          />
         </div>
       </div>
     </div>
