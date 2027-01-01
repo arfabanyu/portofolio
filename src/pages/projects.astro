@@ -35,40 +35,44 @@ try {
     )}
   >
     <Navbar />
-    <h2
-      id="projects-title"
-      class="font-display text-center text-5xl my-8 uppercase"
-    >
-      All Projects
-    </h2>
+    <Separator className={"mt-8 bg-neutral-800"} />
+    <div class="md:flex items-end gap-6 mt-16 mb-10">
+      <h2 id="projects-title" class="font-display text-5xl uppercase">
+        All Projects
+      </h2>
 
-    <div class="flex justify-center gap-4 *:uppercase text-sm mb-8">
-      <button
-        type="button"
-        data-show="all"
-        data-title="All Projects"
-        aria-pressed="true"
-      >
-        All
-      </button>
-      <button
-        type="button"
-        data-show="code"
-        data-title="Code Projects"
-        aria-pressed="false"
-      >
-        Code
-      </button>
-      <button
-        type="button"
-        data-show="design"
-        data-title="Design Projects"
-        aria-pressed="false"
-      >
-        Design
-      </button>
+      <div class="flex gap-4 *:uppercase text-sm mb-1">
+        <button
+          type="button"
+          data-show="all"
+          data-title="All Projects"
+          aria-pressed="true"
+        >
+          All
+        </button>
+        <button
+          type="button"
+          data-show="code"
+          data-title="Code Projects"
+          aria-pressed="false"
+        >
+          Code
+        </button>
+        <button
+          type="button"
+          data-show="design"
+          data-title="Design Projects"
+          aria-pressed="false"
+        >
+          Design
+        </button>
+      </div>
     </div>
-    <div data-panel="code" class="grid gap-6">
+
+    <div
+      data-panel="code"
+      class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 max-w-7xl mx-auto"
+    >
       {repos.map((project) => {
         const projectDateRange = formatDateRange(
           project.date.started,
@@ -79,9 +83,9 @@ try {
         return (
           <a
             href={"/projects/" + project.id}
-            class="grid md:grid-cols-[0.7fr_1.3fr_1fr] gap-4 md:gap-8"
+            class="grid md:grid-cols-[0.7fr_1.3fr] gap-4 md:gap-6"
           >
-            <div class="md:text-right">
+            <div>
               <h3 class="text-lg font-semibold">{project.displayName}</h3>
               <p class="text-gray-400">
                 {project.category}, {projectDateRange}
@@ -91,19 +95,18 @@ try {
             {project.videoSrc ? (
               <video
                 src={project.videoSrc}
-                autoplay
                 muted
                 playsinline
                 loop
                 poster={project.thumbnailSrc}
-                preload="metadata"
-                class="block h-auto w-full max-w-full rounded object-cover"
+                preload="none"
+                class="lazy-video block h-auto w-full max-w-full rounded object-cover"
               />
             ) : (
               <p>Project preview</p>
             )}
 
-            <p>{project.description}</p>
+            {/* <p class="leading-relaxed text-sm">{project.description}</p> */}
           </a>
         );
       })}
@@ -113,15 +116,6 @@ try {
     </div>
 
     <h3 class="text-lg font-display text-right mt-auto">&copy;2026</h3>
-
-    <!-- <main>
-    <Hero />
-    <Projects repos={repos}/>
-    <AwardsSection />
-    <AboutSection />
-    <Experience />
-  </main>
-  <Footer /> -->
   </section>
 </Layout>
 
@@ -150,4 +144,29 @@ try {
       }
     });
   });
+
+  const videos = document.querySelectorAll<HTMLVideoElement>(".lazy-video");
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        const video = entry.target as HTMLVideoElement;
+
+        if (entry.isIntersecting) {
+          // Putar video saat masuk viewport
+          video.play().catch(() => {
+            // Mengabaikan error jika browser memblokir autoplay
+          });
+        } else {
+          // Pause video saat keluar viewport untuk menghemat performa
+          video.pause();
+        }
+      });
+    },
+    {
+      threshold: 0.01, // Video mulai diputar saat 1% areanya terlihat di layar
+    },
+  );
+
+  videos.forEach((video) => observer.observe(video));
 </script>
