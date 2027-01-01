@@ -26,34 +26,32 @@ try {
   title="Banyu — Software Developer"
   description="Portfolio of Banyu, a Jakarta-based full-stack software developer."
 >
-  <!-- <Navbar client:load /> -->
   <section
     class={cn(
-      "p-6 md:p-8 w-screen min-h-screen",
-      "grid grid-cols-2",
+      "p-6 md:p-8 w-full min-h-screen",
+      "grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-8",
       "bg-linear-to-br from-60% from-neutral-950 via-90% via-sky-500/50 to-sky-500 text-sky-50",
       "font-body",
-      "relative md:overflow-hidden",
+      "relative overflow-x-hidden md:overflow-hidden",
     )}
   >
-    <div class={cn("relative flex flex-col justify-between isolate")}>
+    {/* Kiri: Navbar, Hero Image, Bio & Nama */}
+    <div
+      class={cn(
+        "relative flex flex-col justify-between isolate min-h-[75vh] md:min-h-0",
+      )}
+    >
       <img
         src="/hero/banyu-hero.png"
         alt="Banyu"
-        class="absolute -z-10 grayscale-25 w-[95%] left-0 top-8 mask-b-from-20% mask-b-to-transparent"
+        class="absolute -z-10 grayscale-25 w-full md:w-[95%] max-w-md md:max-w-none left-1/2 -translate-x-1/2 md:left-0 md:translate-x-0 top-12 md:top-8 mask-b-from-20% mask-b-to-transparent pointer-events-none"
       />
       <Navbar />
-      <div>
-        <div class="flex justify-between max-w-sm mb-4">
-          {socialMediaData.map((item, i) => {
+      <div class="mt-24 md:mt-0">
+        <div class="flex flex-wrap justify-between gap-x-4 gap-y-2 max-w-sm mb-4">
+          {socialMediaData.map((item) => {
             return (
-              <a
-                // key={"link-" + i}
-                href={item.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                class=""
-              >
+              <a href={item.href} target="_blank" rel="noopener noreferrer">
                 <Button
                   variant={"link"}
                   className={"font-body px-0 h-fit text-sky-50"}
@@ -64,22 +62,25 @@ try {
             );
           })}
         </div>
-        <p class="leading-relaxed max-w-lg mb-8">
+        <p class="leading-relaxed max-w-lg mb-6 md:mb-8 text-sm md:text-base">
           Just someone in Jakarta building for the web and working toward{" "}
-          <span class="">Full-Stack Web Dev.</span> Most days I'm fixing bugs or
+          <span>Full-Stack Web Dev.</span> Most days I'm fixing bugs or
           maintaining Studemon for 1,600+ students and 120+ teachers at my
           school.
         </p>
-        <h1 class="font-display text-[10rem] -mx-2.5 leading-31 w-fit *:text-center">
+        <h1 class="font-display text-7xl sm:text-8xl md:text-[10rem] -mx-1 md:-mx-2.5 leading-[0.8] md:leading-31 w-fit *:text-center">
           BANYU
         </h1>
       </div>
     </div>
-    <div class={cn("h-full grid")}>
-      <!-- <AsciiImage src="/about/banyu-1.jpeg" width={65} /> -->
+
+    {/* Kanan: Featured Projects & Copyright */}
+    <div class={cn("h-full grid gap-10 md:gap-0")}>
       <div>
-        <h2 class="font-display text-3xl mb-8 uppercase">Featured Projects</h2>
-        <div class="grid md:grid-cols-2 gap-6">
+        <h2 class="font-display text-2xl md:text-3xl mb-6 md:mb-8 uppercase">
+          Featured Projects
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
           {repos.map((project) => {
             const projectDateRange = formatDateRange(
               project.date.started,
@@ -88,10 +89,10 @@ try {
             );
 
             return (
-              <a href={"/projects/" + project.id} class="grid gap-4">
-                <div class="">
+              <a href={"/projects/" + project.id} class="grid gap-3 md:gap-4">
+                <div>
                   <h3 class="text-lg">{project.displayName}</h3>
-                  <p class="text-gray-400">
+                  <p class="text-gray-400 text-sm">
                     {project.category}, {projectDateRange}
                   </p>
                 </div>
@@ -105,7 +106,7 @@ try {
                     loop
                     poster={project.thumbnailSrc}
                     preload="metadata"
-                    class="rounded"
+                    class="rounded w-full h-auto object-cover"
                   />
                 ) : (
                   <p>Project preview</p>
@@ -118,13 +119,5 @@ try {
 
       <h3 class="text-lg font-display text-right mt-auto">&copy;2026</h3>
     </div>
-    <!-- <main>
-    <Hero />
-    <Projects repos={repos}/>
-    <AwardsSection />
-    <AboutSection />
-    <Experience />
-  </main>
-  <Footer /> -->
   </section>
 </Layout>
